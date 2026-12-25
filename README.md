@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 
 # 🏡 Bengaluru House Price Prediction
 
@@ -37,9 +36,9 @@ Source: [Kaggle Dataset](https://www.kaggle.com/datasets/amitabhajoy/bengaluru-h
 
 ## 🤖 Machine Learning Model
 
-Algorithm: Linear Regression
+**Algorithm:** Linear Regression
 
-Performance:
+**Performance:**
 - R² Score: 86.29%
 - Mean Absolute Error (MAE): ₹16.16 Lakhs
 - Root Mean Squared Error (RMSE): ₹26.67 Lakhs
@@ -69,15 +68,29 @@ Bengaluru_House_Price_Prediction_New/
 │
 ├── app.py
 ├── app_backup.py
+├── README.md
+├── .gitignore
 │
 ├── model/
+│   ├── Bengaluru_House_Data.csv
 │   ├── model_parameters.json
 │   ├── columns.json
 │   └── bangalore_home_prices_model.pickle
 │
-└── data/
-    └── Bengaluru_House_Data.csv
+└── screenshots/
+    ├── home_page.png
+    └── prediction_result.png
 ```
+
+## 🖥️ Application Screenshots
+
+### Home Page
+
+![Home Page](screenshots/home_page.png)
+
+### Prediction Result
+
+![Prediction Result](screenshots/prediction_result.png)
 
 ## 👩‍💻 Author
 
@@ -90,16 +103,3 @@ B.Tech Data Science Student
 - Improve prediction accuracy.
 - Add interactive data visualizations.
 - Deploy the application online.
-
-## 🖥️ Application Screenshots
-
-### Home Page
-![Home Page](screenshots/home_page.png)
-
-### Prediction Result
-![Prediction Result](screenshots/prediction_result.png)
-
-=======
-# Bengaluru-House-Price-Prediction
-A Machine Learning project to predict house prices in Bengaluru using location , BHK , bathrooms and square feet.
->>>>>>> 6d7e3b6dca7007299dcb4c74c8136d2ac7ac9948
