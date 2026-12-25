@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 # 🏡 Bengaluru House Price Prediction
 
@@ -98,3 +99,7 @@ B.Tech Data Science Student
 ### Prediction Result
 ![Prediction Result](screenshots/prediction_result.png)
 
+=======
+# Bengaluru-House-Price-Prediction
+A Machine Learning project to predict house prices in Bengaluru using location , BHK , bathrooms and square feet.
+>>>>>>> 6d7e3b6dca7007299dcb4c74c8136d2ac7ac9948
