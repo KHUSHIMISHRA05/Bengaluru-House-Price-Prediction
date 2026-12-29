@@ -1,11 +1,24 @@
-
 # 🏡 Bengaluru House Price Prediction
 
-A Machine Learning web application that predicts house prices in Bengaluru based on location, total area, number of bedrooms, and bathrooms.
+A Machine Learning web application that predicts residential property prices in Bengaluru based on location, total area, number of bedrooms (BHK), and bathrooms.
 
-## 🚀 Project Overview
+The project includes data cleaning, Exploratory Data Analysis (EDA), model comparison, prediction, and an interactive dashboard built using Streamlit.
 
-This project uses Linear Regression to estimate residential property prices in Bengaluru. It provides an interactive dashboard built using Streamlit.
+## 🚀 Live Demo
+
+**Live Application:**  
+https://bengaluru-house-price-prediction-vd74trj42rcvmmfusdrvwb.streamlit.app/
+
+**GitHub Repository:**  
+https://github.com/KHUSHIMISHRA05/Bengaluru-House-Price-Prediction
+
+## 📌 Project Overview
+
+The objective of this project is to estimate residential property prices in Bengaluru using Machine Learning techniques.
+
+Users can enter property details through an interactive dashboard and receive an estimated property price in lakhs.
+
+The project also explores different regression algorithms to compare their predictive performance.
 
 ## ✨ Features
 
@@ -15,51 +28,149 @@ This project uses Linear Regression to estimate residential property prices in B
 - Select number of BHK and bathrooms.
 - Display estimated property price in lakhs.
 - Categorize properties into Budget, Premium, and Luxury.
-- View model performance metrics.
-- Interactive and user-friendly dashboard.
+- Perform Exploratory Data Analysis (EDA).
+- Compare multiple Machine Learning models.
+- Analyze prediction errors and feature importance.
+- Automated model testing.
+- Interactive Streamlit dashboard.
 
 ## 🛠️ Technologies Used
 
 - Python
 - Pandas
 - NumPy
+- Matplotlib
+- Seaborn
 - Scikit-learn
 - Linear Regression
+- Decision Tree Regression
+- Random Forest Regression
 - Streamlit
 - JSON
 
 ## 📊 Dataset
 
-Bengaluru House Data
+**Dataset:** Bengaluru House Data
 
-Source: [Kaggle Dataset](https://www.kaggle.com/datasets/amitabhajoy/bengaluru-house-price-data)
+**Source:** [Kaggle – Bengaluru House Price Data](https://www.kaggle.com/datasets/amitabhajoy/bengaluru-house-price-data)
 
-## 🤖 Machine Learning Model
+- Original dataset: 13,320 records.
+- Cleaned dataset: 13,258 records.
+- 62 records removed during data cleaning.
 
-**Algorithm:** Linear Regression
+The dataset contains property information such as location, total square footage, BHK, bathrooms, and price.
 
-**Performance:**
+## 🔍 Exploratory Data Analysis (EDA)
+
+Exploratory Data Analysis was performed to understand the dataset and identify important patterns.
+
+The analysis includes:
+
+- Missing value analysis.
+- Area type distribution.
+- Property price distribution.
+- BHK distribution.
+- Relationship between BHK and property prices.
+
+EDA visualizations are saved in the `eda_outputs/` directory.
+
+## 🤖 Machine Learning Models
+
+Three regression algorithms were trained and evaluated:
+
+1. Linear Regression
+2. Decision Tree Regressor
+3. Random Forest Regressor
+
+### Model Comparison
+
+The following results were obtained during the experimental model comparison:
+
+| Model | R² Score | MAE (Lakhs) | RMSE (Lakhs) |
+|---|---:|---:|---:|
+| Linear Regression | 50.73% | 42.24 | 102.64 |
+| Decision Tree | 64.64% | 35.70 | 86.96 |
+| Random Forest | 68.21% | 32.78 | 82.45 |
+
+**Best Experimental Model:** Random Forest Regressor
+
+Random Forest achieved the highest R² score and the lowest MAE and RMSE among the three models in this experiment.
+
+### Deployed Application Model
+
+The current Streamlit application uses the previously trained Linear Regression model, with its parameters stored in JSON format.
+
+Its previously reported evaluation metrics are:
+
 - R² Score: 86.29%
 - Mean Absolute Error (MAE): ₹16.16 Lakhs
 - Root Mean Squared Error (RMSE): ₹26.67 Lakhs
 
+**Note:** The deployed model metrics and experimental comparison metrics come from different training and evaluation setups. They should not be directly compared.
+
+## 📉 Model Evaluation and Analysis
+
+Additional experiments were performed to understand model performance:
+
+- Actual vs. predicted price analysis.
+- High-error property investigation.
+- Training vs. testing performance comparison.
+- Hyperparameter tuning experiments.
+- Log transformation experiment.
+- Random Forest feature importance analysis.
+
+These experiments helped identify prediction errors, generalization gaps, and areas for further improvement.
+
+## 🧪 Automated Testing
+
+A separate test script, `test_model.py`, was created to validate the prediction logic.
+
+The test suite checks:
+
+- Model parameter file availability.
+- Required JSON keys.
+- Feature and coefficient consistency.
+- Availability of location information.
+- Numeric and finite prediction output.
+- Non-negative prediction values.
+
+**Run tests using:**
+
+```bash
+python -m unittest test_model.py
+```
+
+**Test Result:** All 6 automated tests passed.
+
 ## ▶️ How to Run the Project
 
-1. Clone or download this repository.
-2. Open the project folder in VS Code.
-3. Install dependencies:
+### 1. Clone the repository
 
-   ```bash
-   pip install streamlit
-   ```
+```bash
+git clone https://github.com/KHUSHIMISHRA05/Bengaluru-House-Price-Prediction.git
+```
 
-4. Run the application:
+### 2. Open the project folder
 
-   ```bash
-   python -m streamlit run app.py
-   ```
+```bash
+cd Bengaluru-House-Price-Prediction
+```
 
-5. Open the local URL displayed in the terminal.
+### 3. Install dependencies
+
+```bash
+pip install streamlit pandas numpy matplotlib seaborn scikit-learn
+```
+
+### 4. Run the application
+
+```bash
+python -m streamlit run app.py
+```
+
+### 5. Open the application
+
+Open the local URL displayed in your terminal.
 
 ## 📁 Project Structure
 
@@ -68,8 +179,17 @@ Bengaluru_House_Price_Prediction_New/
 │
 ├── app.py
 ├── app_backup.py
+├── eda_analysis.py
+├── test_model.py
 ├── README.md
 ├── .gitignore
+│
+├── eda_outputs/
+│   ├── missing_values.png
+│   ├── area_type_distribution.png
+│   ├── price_distribution.png
+│   ├── bhk_distribution.png
+│   └── price_vs_bhk.png
 │
 ├── model/
 │   ├── Bengaluru_House_Data.csv
@@ -95,11 +215,12 @@ Bengaluru_House_Price_Prediction_New/
 ## 👩‍💻 Author
 
 **Khushi Mishra**  
-B.Tech Data Science Student
+B.Tech – Data Science
 
-## 📌 Future Improvements
+## 🔮 Future Improvements
 
-- Add more machine learning algorithms.
-- Improve prediction accuracy.
-- Add interactive data visualizations.
-- Deploy the application online.
+- Integrate the best-performing experimental model into the deployed application after proper validation.
+- Improve prediction accuracy through further feature engineering.
+- Explore additional Machine Learning algorithms.
+- Add more interactive data visualizations.
+- Improve model generalization on unseen property data.
